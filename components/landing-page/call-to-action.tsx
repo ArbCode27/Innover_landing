@@ -65,14 +65,8 @@ export default function CallToAction() {
               className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3"
             >
               <ContactFormButton className="btn-accent">
-                Escribir a Innover
+                Contactar por WhatsApp
               </ContactFormButton>
-              <a
-                href="mailto:Innover.ca@gmail.com"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium text-white/80 hover:text-white border border-white/15 hover:border-white/30 transition-colors"
-              >
-                Innover.ca@gmail.com
-              </a>
             </motion.div>
           </div>
         </div>

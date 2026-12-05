@@ -2,14 +2,13 @@
 
 import type React from "react";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTheme } from "next-themes";
 import ThemeToggle from "./theme-toggle";
 import ContactFormButton from "./contact-form-button";
+import BrandLogo from "./brand-logo";
 
 const navLinks = [
   { href: "#productos", label: "Productos" },
@@ -22,13 +21,7 @@ const navLinks = [
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { resolvedTheme } = useTheme();
   const router = useRouter();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,9 +45,6 @@ export default function Header() {
     router.push("/");
   };
 
-  const logoSrc =
-    mounted && resolvedTheme === "dark" ? "/innoverdark.webp" : "/innover.png";
-
   return (
     <>
       <header
@@ -72,18 +62,7 @@ export default function Header() {
               onClick={handleLogoClick}
               aria-label="Innover — inicio"
             >
-              {mounted ? (
-                <Image
-                  src={logoSrc || "/placeholder.svg"}
-                  alt="Innover"
-                  width={180}
-                  height={48}
-                  className="h-10 w-auto"
-                  priority
-                />
-              ) : (
-                <div className="h-10 w-[160px]" />
-              )}
+              <BrandLogo variant="wordmark" size={40} priority />
             </Link>
 
             <nav className="hidden md:flex items-center justify-center" aria-label="Principal">
@@ -103,15 +82,9 @@ export default function Header() {
 
             <div className="flex items-center justify-end gap-2 sm:gap-3">
               <ThemeToggle />
-              <a
-                href="mailto:Innover.ca@gmail.com"
-                className="hidden sm:inline-flex btn-ghost"
-              >
-                Contacto
-              </a>
               <div className="hidden sm:block">
                 <ContactFormButton className="btn-primary text-sm px-5 py-2.5">
-                  Empezar ahora
+                  WhatsApp
                 </ContactFormButton>
               </div>
               <button
@@ -172,16 +145,10 @@ export default function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-8 space-y-3">
+              <div className="mt-8">
                 <ContactFormButton className="btn-primary w-full">
-                  Empezar ahora
+                  WhatsApp
                 </ContactFormButton>
-                <a
-                  href="mailto:Innover.ca@gmail.com"
-                  className="btn-ghost w-full justify-center"
-                >
-                  Escribir a Innover
-                </a>
               </div>
             </motion.aside>
           </>

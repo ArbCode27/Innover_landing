@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   CreditCard,
@@ -9,6 +8,7 @@ import {
   Smartphone,
   Wifi,
 } from "lucide-react";
+import BrandLogo from "./brand-logo";
 
 const features = [
   {
@@ -121,13 +121,7 @@ export default function AppDownload() {
                 <div className="rounded-[28px] overflow-hidden bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800">
                   <div className="px-5 pt-5 pb-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Image
-                        src="/innoveriso.webp"
-                        alt="Innover"
-                        width={40}
-                        height={40}
-                        className="h-10 w-10 rounded-xl"
-                      />
+                      <BrandLogo variant="icon" size={40} className="rounded-xl shadow-none" />
                       <div>
                         <p className="text-sm font-semibold text-white">
                           App Innover

@@ -76,7 +76,7 @@ export default function Hero() {
             Descargar App Innover
           </a>
           <ContactFormButton className="btn-ghost">
-            Explorar productos
+            WhatsApp
           </ContactFormButton>
         </motion.div>
       </div>

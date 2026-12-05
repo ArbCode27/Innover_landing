@@ -1,99 +1,25 @@
 "use client";
-import ProjectForm from "./project-form";
-import { useEffect } from "react";
-import { useTheme } from "next-themes";
+
+import ContactFormButton from "./contact-form-button";
 
 export default function StartProject() {
-  const { resolvedTheme } = useTheme();
-
-  // Function to load Tally embeds
-  const loadTallyEmbeds = () => {
-    if (typeof window !== "undefined" && window.Tally) {
-      window.Tally.loadEmbeds();
-    }
-  };
-
-  // Load Tally embeds when component mounts or theme changes
-  useEffect(() => {
-    loadTallyEmbeds();
-
-    // Add a class to the iframe's parent element based on the current theme
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.addedNodes.length) {
-          const iframe = document.querySelector("iframe[data-tally-src]");
-          if (iframe) {
-            // Set a data attribute on the iframe that can be used in CSS
-            iframe.setAttribute("data-theme", resolvedTheme || "light");
-
-            // Try to access the iframe content if possible
-            try {
-              const iframeDoc =
-                iframe.contentDocument || iframe.contentWindow?.document;
-              if (iframeDoc && iframeDoc.documentElement) {
-                iframeDoc.documentElement.setAttribute(
-                  "data-theme",
-                  resolvedTheme || "light"
-                );
-              }
-            } catch (e) {
-              console.log(
-                "Cannot access iframe content due to same-origin policy"
-              );
-            }
-          }
-        }
-      });
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [resolvedTheme]);
-
   return (
-    <div className="grid md:grid-cols-2 min-h-screen bg-white dark:bg-[#111111] pt-8 px-8 items-center">
-      <div className="lg:pl-20">
-        <div className="pt-8 text-center md:text-start">
-          <h2 className="text-black dark:text-white text-3xl md:text-5xl font-medium">
-            Hablemos de tu <span className="text-[#7A7FEE]">conexión</span>
-            <br />
-          </h2>
-          <p className="max-w-[640px] mt-2 text-lg">
-            Completa el formulario y uno de nuestros asesores se pondrá en
-            contacto contigo.
-          </p>
+    <div className="min-h-[70vh] flex items-center justify-center px-6 py-16">
+      <div className="max-w-xl text-center">
+        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+          Hablemos por{" "}
+          <span className="brand-gradient-text">WhatsApp</span>
+        </h2>
+        <p className="mt-4 text-base md:text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          Por ahora nuestro único canal de contacto es WhatsApp. Escríbenos y te
+          respondemos con la información que necesites.
+        </p>
+        <div className="mt-8 flex justify-center">
+          <ContactFormButton className="btn-accent">
+            Contactar por WhatsApp
+          </ContactFormButton>
         </div>
-        <div className="mt-8 space-y-6 text-lg hidden md:block">
-          <p>
-            <span className="font-bold">Telefono:</span> 04248908859
-          </p>
-          <p>
-            <span className="font-bold">Email:</span> Innover.ca@gmail.com
-          </p>
-          <p>
-            <span className="font-bold">Direccion:</span> Cua, Urbanizacion
-            Santa Rosa, Centro comercial Charlesville piso 1 local 30
-          </p>
-        </div>
-      </div>
-      <div>
-        <ProjectForm />
-
-        <div className="mt-4 mb-8 space-y-6 text-lg text-start md:hidden">
-          <p>
-            <span className="font-bold">Telefono:</span> 04248908859
-          </p>
-          <p>
-            <span className="font-bold">Email:</span> Innover.ca@gmail.com
-          </p>
-          <p>
-            <span className="font-bold">Direccion:</span> Cua, Urbanizacion
-            Santa Rosa, Centro comercial Charlesville piso 1 local 30
-          </p>
-        </div>
+        <p className="mt-4 text-sm text-zinc-400">+58 412-5301637</p>
       </div>
     </div>
   );

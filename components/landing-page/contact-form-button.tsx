@@ -1,7 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import type React from "react";
+
+const WHATSAPP_URL =
+  "https://wa.me/584125301637?text=" +
+  encodeURIComponent("Hola Innover, quiero más información.");
 
 interface ContactFormButtonProps {
   className?: string;
@@ -13,8 +16,16 @@ export default function ContactFormButton({
   children,
 }: ContactFormButtonProps) {
   return (
-    <Link href="/contact" className={className || "btn-primary"}>
-      {children || "Contáctanos"}
-    </Link>
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className || "btn-primary"}
+      aria-label="Contactar por WhatsApp"
+    >
+      {children || "WhatsApp"}
+    </a>
   );
 }
+
+export { WHATSAPP_URL };

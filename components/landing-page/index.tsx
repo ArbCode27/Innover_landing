@@ -1,7 +1,9 @@
 import Header from "./header";
 import Hero from "./hero";
+import TrustMarquee from "./trust-marquee";
 import Projects from "./projects";
 import Services from "./services";
+import AppDownload from "./app-download";
 import Faq from "./faq";
 import CallToAction from "./call-to-action";
 import Footer from "./footer";
@@ -9,12 +11,13 @@ import ContactFormButton from "./contact-form-button";
 import StartProject from "./start-project";
 import type { LandingPageProps } from "./types";
 
-// Export individual components for flexible usage
 export {
   Header,
   Hero,
+  TrustMarquee,
   Projects,
   Services,
+  AppDownload,
   Faq,
   CallToAction,
   Footer,
@@ -22,18 +25,20 @@ export {
   StartProject,
 };
 
-// Main component that combines all sections
 export default function LandingPage({
   showHeader = true,
   showFooter = true,
 }: LandingPageProps) {
   return (
-    <main className="min-h-screen bg-white dark:bg-[#111111]">
+    <main className="min-h-screen mesh-bg overflow-x-hidden">
       {showHeader && <Header />}
-      <div className="container pt-4">
+      <div className="container">
         <Hero />
-        {/* <Projects /> */}
+      </div>
+      <TrustMarquee />
+      <div className="container">
         <Services />
+        <AppDownload />
         <Faq />
         <CallToAction />
       </div>

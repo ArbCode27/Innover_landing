@@ -13,10 +13,7 @@ export default function ContactFormButton({
   children,
 }: ContactFormButtonProps) {
   return (
-    <Link
-      href="/contact"
-      className={className || "btn-primary text-black bg-[#00eaff]"}
-    >
+    <Link href="/contact" className={className || "btn-primary"}>
       {children || "Contáctanos"}
     </Link>
   );

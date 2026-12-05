@@ -3,16 +3,17 @@ import StartProject from "@/components/landing-page/start-project"
 import Footer from "@/components/landing-page/footer"
 
 export const metadata = {
-  title: "Start Your Project | Automatic",
-  description: "Get started with your next project by answering a few questions and scheduling a call with our team.",
-}
+  title: "Contacto | Innover",
+  description:
+    "Cuéntanos qué producto o solución tecnológica necesitas. El equipo de Innover te responde.",
+};
 
 export default function StartPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-[#111111]">
+    <main className="min-h-screen mesh-bg">
       <Header />
       <StartProject />
       <Footer />
     </main>
-  )
+  );
 }

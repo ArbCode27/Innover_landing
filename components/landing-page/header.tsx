@@ -1,153 +1,192 @@
 "use client";
 
 import type React from "react";
-
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { Menu } from "lucide-react";
-import ThemeToggle from "./theme-toggle";
+import { useRouter } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "next-themes";
-import MobileMenu from "./mobile-menu";
+import ThemeToggle from "./theme-toggle";
 import ContactFormButton from "./contact-form-button";
+
+const navLinks = [
+  { href: "#productos", label: "Productos" },
+  { href: "#app", label: "App Innover" },
+  { href: "#soluciones", label: "Soluciones" },
+  { href: "#faq", label: "Recursos" },
+  { href: "#contacto", label: "Empresa" },
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
-  const pathname = usePathname();
   const router = useRouter();
 
-  // Ensure component is mounted before rendering theme-dependent elements
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Update header background when scrolled
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 10);
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    // Initial check in case page is loaded scrolled down
     handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Handle logo click with theme preservation
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault();
-
-    // Use router.push instead of Link's default behavior
     router.push("/");
   };
 
-  // Determine which logo to show based on theme
   const logoSrc =
     mounted && resolvedTheme === "dark" ? "/innoverdark.webp" : "/innover.png";
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-[#f2f2f2]/40 dark:bg-[#111928]/80 backdrop-blur-sm shadow-sm"
+            ? "bg-white/75 dark:bg-zinc-950/75 backdrop-blur-xl border-b border-zinc-200/60 dark:border-zinc-800/60 shadow-sm"
             : "bg-transparent"
         }`}
       >
         <div className="container py-4">
-          <div className="flex items-center justify-between">
+          <div className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
             <Link
               href="/"
               className="flex items-center"
               onClick={handleLogoClick}
+              aria-label="Innover — inicio"
             >
-              {/* Use a div with the same dimensions during SSR to prevent layout shift */}
               {mounted ? (
                 <Image
                   src={logoSrc || "/placeholder.svg"}
                   alt="Innover"
-                  width={200}
-                  height={50}
-                  className="h-12 w-auto"
+                  width={180}
+                  height={48}
+                  className="h-10 w-auto"
                   priority
                 />
               ) : (
-                <div className="h-12 w-[200px]" />
+                <div className="h-10 w-[160px]" />
               )}
             </Link>
 
-            <div className="flex items-center space-x-4">
-              {/* Desktop Navigation */}
-              {/* <nav className="hidden md:block">
-                <ul className="flex space-x-6">
-                  <li className="hidden md:block">
-                    <NavDropdown
-                      trigger="Resources"
-                      items={resourcesDropdownData}
-                      columns={2}
-                      className={pathname.startsWith("/resources") ? "text-[#7A7FEE] dark:text-[#7A7FEE]" : ""}
-                    />
-                  </li>
-                  <li>
-                    <Link
-                      href="/portfolio"
-                      className={`transition-colors ${
-                        pathname === "/portfolio"
-                          ? "text-[#7A7FEE] dark:text-[#7A7FEE]"
-                          : "text-black dark:text-white hover:text-[#7A7FEE] dark:hover:text-[#7A7FEE]"
-                      }`}
+            <nav className="hidden md:flex items-center justify-center" aria-label="Principal">
+              <ul className="flex items-center gap-1 rounded-full border border-zinc-200/70 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/50 px-2 py-1.5 backdrop-blur-sm">
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="px-3.5 py-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors rounded-full"
                     >
-                      Portfolio
-                    </Link>
+                      {link.label}
+                    </a>
                   </li>
-                  <li>
-                    <Link
-                      href="/start"
-                      className={`transition-colors ${
-                        pathname === "/start"
-                          ? "text-[#7A7FEE] dark:text-[#7A7FEE]"
-                          : "text-black dark:text-white hover:text-[#7A7FEE] dark:hover:text-[#7A7FEE]"
-                      }`}
-                    >
-                      Start Project
-                    </Link>
-                  </li>
-                </ul>
-              </nav> */}
+                ))}
+              </ul>
+            </nav>
 
+            <div className="flex items-center justify-end gap-2 sm:gap-3">
               <ThemeToggle />
-              <ContactFormButton />
-
-              {/* Mobile Menu Button */}
-              {/* <button
-                onClick={() => setMobileMenuOpen(true)}
-                className="p-2 rounded-md bg-transparent hover:bg-gray-200/50 dark:hover:bg-gray-800/20 md:hidden"
-                aria-label="Toggle menu"
+              <a
+                href="mailto:Innover.ca@gmail.com"
+                className="hidden sm:inline-flex btn-ghost"
               >
-                <Menu className="h-6 w-6 text-black dark:text-white" />
-              </button> */}
+                Contacto
+              </a>
+              <div className="hidden sm:block">
+                <ContactFormButton className="btn-primary text-sm px-5 py-2.5">
+                  Empezar ahora
+                </ContactFormButton>
+              </div>
+              <button
+                onClick={() => setMobileMenuOpen(true)}
+                className="md:hidden p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                aria-label="Abrir menú"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu */}
-      <MobileMenu
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="fixed top-0 right-0 z-50 h-full w-[85%] max-w-sm bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 p-6 md:hidden"
+              aria-label="Menú móvil"
+            >
+              <div className="flex items-center justify-between mb-10">
+                <span className="font-semibold tracking-tight text-lg">Menú</span>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  aria-label="Cerrar menú"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <ul className="space-y-2">
+                {navLinks.map((link, index) => (
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * index }}
+                  >
+                    <a
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block rounded-xl px-4 py-3 text-base font-medium text-zinc-800 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                    >
+                      {link.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-8 space-y-3">
+                <ContactFormButton className="btn-primary w-full">
+                  Empezar ahora
+                </ContactFormButton>
+                <a
+                  href="mailto:Innover.ca@gmail.com"
+                  className="btn-ghost w-full justify-center"
+                >
+                  Escribir a Innover
+                </a>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

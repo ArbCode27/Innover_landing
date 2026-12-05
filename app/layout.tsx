@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Sora } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/react";
 import "@/components/landing-page/styles.css";
@@ -14,14 +14,17 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
+const sora = Sora({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sora",
+});
+
 export const metadata: Metadata = {
-  title: "Innover",
-  description: "Conectate a la mejor red de internet con nosotros.",
-  // icons: {
-  //   icon: [{ url: "/automatic-favicon-no-bg.png", type: "image/png" }],
-  //   apple: [{ url: "/automatic-favicon-no-bg.png" }],
-  // },
-  // generator: "v0.app",
+  title: "Innover — Software y productos de tecnología",
+  description:
+    "Innover diseña, construye y comercializa software, plataformas SaaS y productos digitales para empresas que quieren crecer con tecnología.",
 };
 
 export default function RootLayout({
@@ -30,12 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={outfit.className}>
+    <html lang="es" suppressHydrationWarning>
+      <body className={`${outfit.variable} ${sora.variable} ${outfit.className}`}>
         <Suspense fallback={null}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
+            defaultTheme="light"
             enableSystem
             disableTransitionOnChange
           >

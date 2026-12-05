@@ -3,155 +3,168 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --card: #f3f4f6;
-  --card-foreground: #111827;
-  --card-border: #e5e7eb;
-  --primary: #7a7fee;
+  --background: #fafafa;
+  --foreground: #0a0a0b;
+  --card: #ffffff;
+  --card-foreground: #0a0a0b;
+  --card-border: #e8e8ea;
+  --primary: #4d2cff;
   --primary-foreground: #ffffff;
   --secondary: #f3f4f6;
-  --secondary-foreground: #111827;
-  --muted: #6b7280;
-  --muted-foreground: #4b5563;
-  --accent: #f3f4f6;
-  --accent-foreground: #111827;
-  --border: #d1d5db;
-  --input: #d1d5db;
-  --ring: #7a7fee;
-  --radius: 0.75rem;
-  --font-outfit: "Outfit", sans-serif;
+  --secondary-foreground: #0a0a0b;
+  --muted: #71717a;
+  --muted-foreground: #52525b;
+  --accent: #00d7d7;
+  --accent-foreground: #0a0a0b;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #4d2cff;
+  --radius: 1rem;
+  --brand-purple: #4d2cff;
+  --brand-blue: #2e7bff;
+  --brand-cyan: #00d7d7;
+  --brand-gradient: linear-gradient(135deg, #4d2cff 0%, #2e7bff 50%, #00d7d7 100%);
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-outfit), system-ui, sans-serif;
 }
 
 .dark {
-  --background: #101112;
-  --foreground: #d9d9d9;
-  --card: #272829;
-  --card-foreground: #ffffff;
-  --card-border: #1a1a1a;
-  --primary: #7a7fee;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --card-border: #27272a;
+  --primary: #6b5cff;
   --primary-foreground: #ffffff;
-  --secondary: #272829;
-  --secondary-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
   --muted: #a1a1aa;
-  --muted-foreground: #d4d4d8;
-  --accent: #2a2a2a;
-  --accent-foreground: #ffffff;
-  --border: #2a2a2a;
-  --input: #2a2a2a;
-  --ring: #7a7fee;
+  --muted-foreground: #a1a1aa;
+  --accent: #00d7d7;
+  --accent-foreground: #09090b;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #6b5cff;
 }
 
 @layer base {
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-outfit);
+    font-family: var(--font-body);
   }
 
   html {
     scroll-behavior: smooth;
   }
 
-  h1 {
-    font-weight: 500;
-    font-size: 60px;
-    line-height: 1.2em;
-    letter-spacing: 0;
-  }
-
-  h2 {
-    font-weight: 400;
-    font-size: 48px;
-    line-height: 1.2em;
-    letter-spacing: 0;
-  }
-
-  @media (max-width: 1440px) {
-    h1 {
-      font-size: calc(40px + (60 - 40) * ((100vw - 768px) / (1440 - 768)));
-    }
-    h2 {
-      font-size: calc(36px + (48 - 36) * ((100vw - 768px) / (1440 - 768)));
-    }
-  }
-
-  @media (max-width: 768px) {
-    h1 {
-      font-size: 40px;
-    }
-    h2 {
-      font-size: 36px;
-    }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
   }
 }
 
 @layer components {
   .container {
     @apply mx-auto px-4 sm:px-6 lg:px-8;
-    max-width: 1200px;
+    max-width: 1180px;
   }
 
-  .card {
-    background-color: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--card-border);
-    @apply rounded-3xl overflow-hidden shadow-md;
+  .brand-gradient-text {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .dark .card {
-    background-color: var(--card);
-    background-image: linear-gradient(to bottom, #2d2e2f, #272829);
-    position: relative;
+  .brand-gradient-bg {
+    background: var(--brand-gradient);
   }
 
-  .dark .card::before {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold transition-all duration-300;
+    background: #0a0a0b;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(10, 10, 11, 0.18);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(10, 10, 11, 0.22);
+  }
+
+  .dark .btn-primary {
+    background: #fafafa;
+    color: #0a0a0b;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300;
+    background: var(--brand-gradient);
+    box-shadow: 0 8px 28px rgba(77, 44, 255, 0.28);
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(77, 44, 255, 0.36);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors;
+  }
+
+  .section-shell {
+    @apply relative py-20 md:py-28;
+  }
+
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(77, 44, 255, 0.12), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 215, 215, 0.1), transparent 50%),
+      radial-gradient(ellipse 40% 30% at 10% 20%, rgba(46, 123, 255, 0.08), transparent 50%),
+      var(--background);
+  }
+
+  .dark .mesh-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(77, 44, 255, 0.22), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 215, 215, 0.12), transparent 50%),
+      radial-gradient(ellipse 40% 30% at 10% 20%, rgba(46, 123, 255, 0.14), transparent 50%),
+      var(--background);
+  }
+
+  .noise-overlay::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background-image: url("/noise-texture.png");
-    background-size: 200px;
-    opacity: 0.4;
+    background-size: 180px;
+    opacity: 0.35;
     mix-blend-mode: overlay;
     pointer-events: none;
     border-radius: inherit;
   }
 
-  .btn-primary {
-    background-color: #7a7fee;
-    color: #ffffff;
-    @apply px-6 py-2.5 rounded-md hover:bg-opacity-90 transition-all text-sm font-medium shadow-sm;
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
   }
 
-  .btn-secondary {
-    color: var(--foreground);
-    @apply hover:underline transition-all text-sm font-medium py-2.5;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 
-  .section-title {
-    @apply font-medium mb-2;
-    color: var(--foreground);
-  }
-
-  .section-subtitle {
-    color: #7a7fee;
-    @apply font-medium mb-6;
-  }
-
-  .accent-text {
-    color: #7a7fee;
-  }
-
-  /* Mobile menu styles */
   .mobile-menu-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 100;
   }
@@ -167,58 +180,5 @@
     z-index: 101;
     overflow-y: auto;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
-  }
-
-  /* Form styles for the popup */
-  .form-container {
-    @apply max-w-3xl mx-auto;
-  }
-
-  .form-container iframe {
-    min-height: 500px;
-    background-color: transparent;
-  }
-
-  /* Dropdown menu styles */
-  .nav-dropdown {
-    @apply relative;
-  }
-
-  .nav-dropdown-content {
-    @apply absolute z-50 mt-2 p-4 rounded-xl shadow-lg;
-    min-width: 220px;
-  }
-
-  .dark .nav-dropdown-content {
-    @apply bg-gray-800 border border-gray-700;
-  }
-
-  .light .nav-dropdown-content {
-    @apply bg-white border border-gray-100;
-  }
-
-  /* Prose styles for portfolio content */
-  .prose h3 {
-    @apply text-xl font-semibold mt-8 mb-4 text-gray-900 dark:text-white;
-  }
-
-  .prose p {
-    @apply text-gray-700 dark:text-gray-300 mb-4;
-  }
-
-  .prose ul {
-    @apply list-disc pl-5 mb-4 text-gray-700 dark:text-gray-300;
-  }
-
-  .prose ol {
-    @apply list-decimal pl-5 mb-4 text-gray-700 dark:text-gray-300;
-  }
-
-  .prose a {
-    @apply text-[#7A7FEE] hover:underline;
-  }
-
-  .prose strong {
-    @apply font-semibold text-gray-900 dark:text-white;
   }
 }

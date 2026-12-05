@@ -25,3 +25,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large binaries (GitHub 100MB limit)
+*.apk
+*.aab
+public/downloads/*
+!public/downloads/.gitkeep

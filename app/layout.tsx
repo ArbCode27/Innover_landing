@@ -22,6 +22,9 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://innover.ca"
+  ),
   title: "Innover — Software y productos de tecnología",
   description:
     "Innover diseña, construye y comercializa software, plataformas SaaS y productos digitales para empresas que quieren crecer con tecnología.",

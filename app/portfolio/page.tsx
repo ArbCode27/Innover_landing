@@ -1,15 +1,15 @@
-import PortfolioPage from "@/components/portfolio/portfolio-page"
-import { fetchPortfolioData } from "@/utils/csv-parser"
-import type { Metadata } from "next"
+import PortfolioPage from "@/components/portfolio/portfolio-page";
+import { getPortfolioData } from "@/utils/portfolio-data";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Automatic",
+  title: "Portfolio | Innover",
   description:
-    "Explore our latest projects and case studies. From AI-driven automation to custom marketplaces, our work helps businesses scale smarter.",
-}
+    "Explora nuestros proyectos y productos de software. Desde plataformas SaaS hasta apps a medida.",
+};
 
 export default async function Portfolio() {
-  const portfolioData = await fetchPortfolioData()
+  const portfolioData = await getPortfolioData();
 
-  return <PortfolioPage initialData={portfolioData} />
+  return <PortfolioPage initialData={portfolioData} />;
 }

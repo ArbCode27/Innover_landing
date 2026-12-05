@@ -1,52 +1,46 @@
 export interface PortfolioItem {
-  slug: string
-  title: string
-  logo: string
-  mainImage: string
-  shortDescription: string
-  projectUrl: string
-  content: string
-  sortOrder: string
-  categories?: string[] // We'll add this for filtering
+  slug: string;
+  title: string;
+  logo: string;
+  mainImage: string;
+  shortDescription: string;
+  projectUrl: string;
+  content: string;
+  sortOrder: string;
+  categories?: string[];
 }
 
-// Add a check for client-side environment at the top of the fetchPortfolioData function
-
 export async function fetchPortfolioData(): Promise<PortfolioItem[]> {
-  // Use a cache to avoid refetching the data multiple times
   if (typeof window !== "undefined" && (window as any).__portfolioCache) {
-    return (window as any).__portfolioCache
+    return (window as any).__portfolioCache;
+  }
+
+  // Server components should use getPortfolioData() from portfolio-data.ts.
+  // Keep a safe fallback here for any accidental server imports.
+  if (typeof window === "undefined") {
+    return getFallbackPortfolioData();
   }
 
   try {
-    // Use local sample file as primary source for template
-    const response = await fetch("/data/portfolio-sample.csv", {
-      // Add cache: 'no-store' for server components to always fetch fresh data
-      cache: typeof window === "undefined" ? "no-store" : "default",
-    })
+    const response = await fetch(
+      `${window.location.origin}/data/portfolio-sample.csv`
+    );
 
     if (!response.ok) {
-      throw new Error(`Failed to fetch portfolio CSV: ${response.status}`)
+      throw new Error(`Failed to fetch portfolio CSV: ${response.status}`);
     }
 
-    const csvText = await response.text()
-    const parsedData = parseCSV(csvText)
-
-    // Cache the data on the client side
-    if (typeof window !== "undefined") {
-      ;(window as any).__portfolioCache = parsedData
-    }
-
-    return parsedData
+    const csvText = await response.text();
+    const parsedData = parseCSV(csvText);
+    ;(window as any).__portfolioCache = parsedData;
+    return parsedData;
   } catch (error) {
-    console.error("Error fetching portfolio data:", error)
-    // Return fallback sample data if CSV fails to load
-    return getFallbackPortfolioData()
+    console.error("Error fetching portfolio data:", error);
+    return getFallbackPortfolioData();
   }
 }
 
-// Fallback data in case CSV file fails to load
-function getFallbackPortfolioData(): PortfolioItem[] {
+export function getFallbackPortfolioData(): PortfolioItem[] {
   return [
     {
       slug: "sample-saas-platform",
@@ -81,17 +75,15 @@ function getFallbackPortfolioData(): PortfolioItem[] {
       sortOrder: "2024-01-05",
       categories: ["all", "web", "ai"],
     },
-  ]
+  ];
 }
 
-function parseCSV(csvText: string): PortfolioItem[] {
-  // Split the CSV into lines
-  const lines = csvText.split("\n")
+export function parseCSV(csvText: string): PortfolioItem[] {
+  const lines = csvText.split("\n");
+  const headers = lines[0]
+    .split(",")
+    .map((header) => header.trim().replace(/^"/, "").replace(/"$/, ""));
 
-  // Extract headers (first line)
-  const headers = lines[0].split(",").map((header) => header.trim().replace(/^"/, "").replace(/"$/, ""))
-
-  // Map CSV columns to our interface properties
   const columnMap: Record<string, keyof PortfolioItem> = {
     Slug: "slug",
     Title: "title",
@@ -101,65 +93,55 @@ function parseCSV(csvText: string): PortfolioItem[] {
     "Project URL": "projectUrl",
     Content: "content",
     "Sort Order": "sortOrder",
-  }
+  };
 
-  // Parse the data rows
-  const items: PortfolioItem[] = []
+  const items: PortfolioItem[] = [];
 
   for (let i = 1; i < lines.length; i++) {
-    if (!lines[i].trim()) continue // Skip empty lines
+    if (!lines[i].trim()) continue;
 
-    // Handle CSV values that might contain commas within quotes
-    const values: string[] = []
-    let currentValue = ""
-    let insideQuotes = false
+    const values: string[] = [];
+    let currentValue = "";
+    let insideQuotes = false;
 
     for (let j = 0; j < lines[i].length; j++) {
-      const char = lines[i][j]
+      const char = lines[i][j];
 
       if (char === '"') {
-        insideQuotes = !insideQuotes
+        insideQuotes = !insideQuotes;
       } else if (char === "," && !insideQuotes) {
-        values.push(currentValue.trim().replace(/^"/, "").replace(/"$/, ""))
-        currentValue = ""
+        values.push(currentValue.trim().replace(/^"/, "").replace(/"$/, ""));
+        currentValue = "";
       } else {
-        currentValue += char
+        currentValue += char;
       }
     }
 
-    // Add the last value
-    values.push(currentValue.trim().replace(/^"/, "").replace(/"$/, ""))
+    values.push(currentValue.trim().replace(/^"/, "").replace(/"$/, ""));
 
-    // Create the portfolio item
-    const item: Partial<PortfolioItem> = {}
+    const item: Partial<PortfolioItem> = {};
 
-    // Map values to properties
     headers.forEach((header, index) => {
-      const key = columnMap[header]
+      const key = columnMap[header];
       if (key && index < values.length) {
-        item[key] = values[index]
+        item[key] = values[index];
       }
-    })
+    });
 
-    // Add categories based on content or title for filtering
-    item.categories = inferCategories(item as PortfolioItem)
-
-    items.push(item as PortfolioItem)
+    item.categories = inferCategories(item as PortfolioItem);
+    items.push(item as PortfolioItem);
   }
 
-  // Sort by sortOrder
   return items.sort((a, b) => {
-    return new Date(b.sortOrder).getTime() - new Date(a.sortOrder).getTime()
-  })
+    return new Date(b.sortOrder).getTime() - new Date(a.sortOrder).getTime();
+  });
 }
 
 function inferCategories(item: PortfolioItem): string[] {
-  const categories: string[] = ["all"]
-
-  // Add categories based on content keywords
-  const contentLower = (item.content || "").toLowerCase()
-  const titleLower = (item.title || "").toLowerCase()
-  const descriptionLower = (item.shortDescription || "").toLowerCase()
+  const categories: string[] = ["all"];
+  const contentLower = (item.content || "").toLowerCase();
+  const titleLower = (item.title || "").toLowerCase();
+  const descriptionLower = (item.shortDescription || "").toLowerCase();
 
   if (
     contentLower.includes("web3") ||
@@ -170,7 +152,7 @@ function inferCategories(item: PortfolioItem): string[] {
     titleLower.includes("crypto") ||
     titleLower.includes("blockchain")
   ) {
-    categories.push("web3")
+    categories.push("web3");
   }
 
   if (
@@ -179,7 +161,7 @@ function inferCategories(item: PortfolioItem): string[] {
     contentLower.includes("nocode") ||
     contentLower.includes("no code")
   ) {
-    categories.push("bubble")
+    categories.push("bubble");
   }
 
   if (
@@ -190,7 +172,7 @@ function inferCategories(item: PortfolioItem): string[] {
     titleLower.includes("content") ||
     descriptionLower.includes("ai-powered")
   ) {
-    categories.push("ai")
+    categories.push("ai");
   }
 
   if (
@@ -199,7 +181,7 @@ function inferCategories(item: PortfolioItem): string[] {
     contentLower.includes("android") ||
     titleLower.includes("app")
   ) {
-    categories.push("mobile")
+    categories.push("mobile");
   }
 
   if (
@@ -208,13 +190,12 @@ function inferCategories(item: PortfolioItem): string[] {
     contentLower.includes("ux") ||
     contentLower.includes("interface")
   ) {
-    categories.push("design")
+    categories.push("design");
   }
 
-  // Default to "web" if no specific category is found
   if (categories.length === 1) {
-    categories.push("web")
+    categories.push("web");
   }
 
-  return categories
+  return categories;
 }
